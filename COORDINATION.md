@@ -1,3 +1,18 @@
+# Build 2D.2.2 — compact switch view and quick previews
+
+Source commit: 365abf6ed9754251ada826001fd28620af2bf793.
+- User approved the physical/compact view concept, a small information icon in place of the permanent legend, and concise long-press previews. Physical remains the default for existing switches; the chosen view is saved per switch, independent of mounting orientation. Compact displays numbered ports sequentially in eight columns (24 ports = three rows), six on very narrow screens. Both use the same records, color and symbol conventions. Physical retains its existing arrangement, rotation and horizontal scrolling.
+- Replaced permanent legend with assigned/available capacity summary and restricted/unverified count when relevant. Counts can overlap when an assigned port is restricted. Information icon opens a consistent-size symbol/color reference, also accessible via Settings. Color meanings remain explicitly app conventions, not live equipment LEDs.
+- Mobile touch/pen: quick tap edits, 500 ms hold previews, movement beyond 10 CSS pixels or scroll cancels the pending hold. Suppress the click after a successful hold, allow subsequent normal taps. Desktop hover previews/click edits; keyboard focus previews, Escape dismisses. Preview dismisses on outside interaction or scroll. Optional vibration where supported.
+- Quick preview includes port number, role/status, recorded destination, condition and relevant condition notes. Ordinary 1 Gbps RJ45 details and PoE omitted; exceptional speed shown with max/link distinction, specialty socket/media and documented installed module shown. Optional installed transceiver/module field in port editor (e.g. 10GBASE-SR); never infer module or negotiated link. Legacy assigned port without explicit condition displays condition not separately verified rather than falsely claiming a physical test.
+- Syntax and 26 mock data/markup checks passed, plus 11 simulated gesture checks (quick tap, hold, click suppression, swipe/cancel, hover, keyboard focus and Escape). Initial test runner had a duplicate variable name and stopped before publishing; fixed and retested. Actual touch/browser rendering, accessibility conformance and GitHub Pages deployment remain unverified.
+- Existing schema and storage key retained. No personal network data committed. No change to underlying connections, current managed/unmanaged field visibility (previously suggested refinement remains pending), or migration behavior.
+
+## Acceptance / next step
+Export a private backup, refresh to Build 2D.2.2. Try Compact/Physical on a 24-port switch, verify assignments and orientation persist after refresh, tap ⓘ, hold an assigned port, tap it normally, swipe the physical view, and test a documented non-1 Gbps or specialty module. Check desktop hover and keyboard navigation if available. Review real phone layout and long-press behavior before advancing. Future accessibility testing should include WCAG hover/focus content behavior and target sizing. Next planned milestone after acceptance: Build 2D.3 safe port move/swap, preserve device and cable references and leave physical port specifications in place. Industry-standards-first policy below remains in force.
+
+---
+
 # Permanent design requirement — industry standards first (December 2, 2026)
 
 - Use applicable published industry standards and recognized vendor-neutral terminology before inventing our own formats, symbols, labels or data models. Verify the relevant standard and revision during feature design; record the references in Help & Reference and implementation notes. Do not claim formal compliance without verification.
