@@ -1,3 +1,14 @@
+# Build 2D.3.3 — native visual port selection and diagnostic fallback
+
+Source commit: 3d90943e83b0dd8aecaeef4500140ab20404376f.
+- User reported destination selection still did not work after 2D.3.2. Exact local inventory validation error and deployed browser version are not confirmed; public Pages fetch failed from this environment.
+- Replace delegated button clicks with native radio inputs styled as the same compact switch grid. Selecting a port immediately highlights it independently of migration eligibility. Revalidate after selection; display exact reason for an ineligible destination and prevent preview/confirmation. No migration validator or data changes.
+- Add collapsed native port-number dropdown fallback synchronized with grid, and visible build number inside picker to identify cache/version issues. Preview/back restores selected port. Keep on-demand legend.
+- Syntax and 15 mock UI event checks passed: native input markup, change event, selected state, valid preview, unavailable/source protection, dropdown sync, preview/back, unchanged inventory before confirm, and exact conflict diagnostic. Real Android/browser and live deployment remain unverified.
+- Retry after refresh to 2D.3.3. If the grid still does not respond, try the dropdown fallback. If a port highlights but validation blocks it, capture the exact text shown below the grid. Do not bypass topology, cable or physical-port safety checks. No private data uploaded.
+
+---
+
 # Build 2D.3.2 — destination eligibility correction
 
 Source commit: 062cd110b596775c6d73fc87af5c2224f79afb64.
