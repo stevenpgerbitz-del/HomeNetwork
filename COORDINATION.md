@@ -1,3 +1,16 @@
+# Build 3B.2 — simpler cable identification and optional verification
+
+Source commit: f66409892f08921b7fece85763cef472948b2a68.
+- User found the 3B.1 Cable identification screen confusing and pointed out that actual cables may not be labeled. Approved simplified question, optional labels, type dropdown, separate optional visual verification.
+- Ask whether cable has a label: Yes / No / Not sure. Show label entry only for Yes; require actual label only in that case. No and Not sure store an empty physical label and explicit labelStatus (no/unknown); stable internal record ID remains independent. Do not assume a patch panel label is the cable's label. Nonempty duplicate label check remains; multiple unlabeled records allowed subject to original connection conflicts. Legacy nonempty labels treated as recorded, empty labels as unverified; no forced relabeling.
+- Cable type dropdown (common copper categories, single-mode/multimode fiber, coax, Other, Not sure); Other permits custom type, including prior values. Additional notes optional. No implied certification.
+- Separate panel-route label verification step with switch, panel, and wall outlet groups, six original physical check IDs, optional Skip for now; skip retains existing checks rather than asserting verification. Direct/unknown routes omit panel-specific checklist. This is documentation of actual observed labels, not testing or formal compliance.
+- Cable inventory filters All, Unlabeled, Not verified; Maps shortcut to combined unlabeled/unverified records. Unlabeled/unknown records have readable titles rather than empty headings. Patch panel preview reflects cable state; physical socket labels remain independent. Complete labels later by editing the existing mapping.
+- 30 simulated checks passed: no/unknown/yes states, internal IDs, stable edits, blank-label duplicates allowed, conflict guards retained, category preservation, verification rendering, direct route behavior, filters, maps/patch preview, wizard opening. Actual radio/skip/back navigation and live browser deployment not independently verified. Test from Maps → Start Cable Mapping; choose No, Not sure type, skip verification, review/save, reopen from Cable inventory. Use a private backup before testing.
+- Previous source rollback: 569cedd74fc296e33eb03a43ae624061709c1dc4. No migration logic or private inventory changed. Multi-segment identifiers and formal standards references remain future work.
+
+---
+
 # Build 3B.1 — Maps workspace and Cable Mapping wizard
 
 Source commit: 569cedd74fc296e33eb03a43ae624061709c1dc4.
