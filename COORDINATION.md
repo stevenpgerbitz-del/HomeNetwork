@@ -1,3 +1,20 @@
+# Build 2C.3 — wizard refinement checkpoint
+
+Source commit: f78711992f90eca4fb36fa228edc47a6466f0dd3.
+- Added tappable circular information icons with plain-English explanations for switch, router, modem, backup internet, mesh, connection types, ports, management type, IP, MAC, DHCP, DNS and wireless settings. Help stays collapsed until tapped.
+- Backup internet wording now asks what happens when the main connection stops working; manual, automatic failover and load balancing choices are explained.
+- Switch management type comes first in advanced settings; hide management IP section for unmanaged switches without deleting previously recorded information.
+- Standardized Wi-Fi selections: individual 2.4, 5 and 6 GHz radio settings, standard, channel, width, enabled status; security, steering, hidden SSID, guest and isolation selections. Previously recorded free-text values are retained. Available channels depend on region and equipment; this is documentation only.
+- DHCP: enabled/disabled/relay, pool start/end, subnet, gateway, primary/secondary DNS, lease (including custom), relay address, exclusions and additional options. Existing range notes retained.
+- Added corresponding fields to editable network/device records. Existing storage key and schema retained.
+- JavaScript syntax and mock checks passed for help markup, radio options, legacy values, DHCP and radio data persistence, switch help rendering and schema. First patch attempt was rejected before publishing due to an unmatched source anchor; corrected patch passed.
+- Real browser interactions, phone layout, and GitHub Pages deployment not independently verified.
+
+## Where we stopped / next
+User to test Build 2C.3 by reopening Settings → Review network setup. Test info icons, failover selections, unmanaged/managed switch details, per-band Wi-Fi dropdowns, DHCP mode and lease-dependent fields, and existing records. Export a private backup first.
+After acceptance, proceed to Build 2D switch management: standardized switch settings, physical port graphics and rotation, device/port migration. Pending DHCP reservations linked to existing device records (reuse MAC/IP), multiple scopes, and dedicated DHCP management. Pending encrypted configuration backup uploads/history/restore for managed switches, routers, firewalls, APs and other supported devices; do not enable until encrypted storage is implemented. Passwords likewise deferred. Continue contextual help throughout the app, simple defaults and optional advanced sections. No household data or credentials in public repo.
+
+## Earlier checkpoints
 # Build 2C.2 — contextual wizard wording
 
 Source commit: d4194e98ebcbc8d3e88a48453d83b16a11d489fe.
