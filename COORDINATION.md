@@ -1,3 +1,15 @@
+# Build 2C.4 — final basic wizard cleanup
+
+Source commit: e4126e8b688625cb9c5257a1ac01f0a67bb65e55.
+- Reduced information icons: one for a main technical question when useful, grouped help inside expanded advanced sections, and a standalone explanation for backup failover. No repeated help on individual radio settings or IP address fields.
+- Short plain-English explanations, with only a small set of important field-level icons retained in the flat record editors.
+- Preserved existing dropdown choices, field names, schema, storage key, network records and port assignments. No new feature scope.
+- JavaScript syntax and mock tests passed: switch page/section help counts, Wi-Fi and DHCP grouping, help open/close and accessible expanded state, editor help, saved DHCP/radio values and schema validation. Real mobile interaction and Pages deployment not independently verified.
+
+## Where we stopped
+Build 2C.4 committed; user to refresh and test Settings → Review network setup. Check help on switch question, advanced switch sections, failover, IP settings, DHCP and Wi-Fi, including opening/closing icons and scrolling. Export a private backup before testing. If accepted, consider the basic wizard complete for now; proceed to Build 2D switch management (physical layouts and orientation, port specifications and PoE, safe device/port moves). No Build 2D code yet. Existing backlog below remains active; encrypted configuration backups and passwords remain deferred pending encryption.
+
+## Earlier checkpoints
 # Build 2C.3 — wizard refinement checkpoint
 
 Source commit: f78711992f90eca4fb36fa228edc47a6466f0dd3.
