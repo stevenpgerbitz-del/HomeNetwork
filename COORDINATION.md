@@ -1,3 +1,15 @@
+# Build 3B.1 — Maps workspace and Cable Mapping wizard
+
+Source commit: 569cedd74fc296e33eb03a43ae624061709c1dc4.
+- User approved Build 3A.1, asked where to find Cable Mapping and requested an overview with switches and patch panels together. Maps is now the central documentation workspace, with Start Cable Mapping at top, live switch and patch panel cards, cable inventory link and collapsible existing topology. Home quick action links Maps. Devices still offers original equipment editors. Patch port details link to Map this port when no cable is recorded.
+- Six-step bidirectional wizard: starting direction, device or switch, route/panel/wall outlet, opposite endpoint, cable identification/checklist, review. Native radio port maps with dropdown fallback. Unknown endpoints/ports allowed; direct path skips panel. Existing device or add new device inline. Actual cable identifier required; no invented panel labels. Physical panel labels remain independent and visible on port grid.
+- Save atomic copy-on-write cable record with stable switch/panel/device IDs, legacy panel name, wall outlet, route, label, category, notes, six-point checklist on panel routes, local mapping preferences. Update an unambiguous switch assignment when device and port known; do not infer upstream direction or overwrite existing logical links. Fill an already-associated device's missing upstream port only. Unknown device does not create a switch assignment. Reject duplicate cable ID, occupied/restricted/conflicting ports, duplicate device assignment or conflicting references. Existing cable records can be completed from inventory; retain known anchors and require review/migration rather than silent reassignment. Legacy manual editor remains; wizard records use wizard for edit. No physical equipment changes.
+- Completion screen: Map another device, Map another port, Add another device, Done mapping. Repeat actions reuse last switch/panel and suggest next eligible undocumented port; direction remembered on save. No actual label or port assignments inferred.
+- 25 simulated checks passed: canonical path, new and existing devices, partial/direct routes, label/checklist preservation, switch update, original data unchanged before save, duplicate/conflict guards, edit and repeat suggestions, map render. Browser wizard navigation and live Pages deployment not independently verified. Test one real path with exported backup first, then repeat and test switch-first. Existing migration backend unchanged.
+- Known first-build limitations: one cable record per switch port/panel socket, no multi-segment identifiers or multiple interfaces per device; full topology trace, advanced remapping/unlinking, fiber/copper certification and standards-specific labeling remain future refinements. Six-point checklist is app workflow, not a compliance certification. No private data uploaded.
+
+---
+
 # Build 3A.1 — physical patch panel port labels
 
 Source commit: ad9feaab9375a476f561d43892f6188ffde6173e.
