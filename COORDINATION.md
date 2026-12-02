@@ -1,3 +1,11 @@
+# Build 2C.2 — contextual wizard wording
+
+Source commit: d4194e98ebcbc8d3e88a48453d83b16a11d489fe.
+- Router connection prompt names the previously selected internet equipment, or its entered manufacturer/model.
+- Hide the question for combined equipment, no separate router, unknown router choice, or local-only networks.
+- Syntax and mock logic/markup checks passed; actual browser interactions and Pages deployment pending verification.
+- Backlog: standardized per-band Wi-Fi dropdowns, DHCP scopes/reservations/exclusions/options, contextual equipment labels throughout remaining wizard stages.
+
 # Build 2C.1 — polish update
 
 Source commit: d0b701c4ef249fa0eacbc87db92164a4fd957814.
