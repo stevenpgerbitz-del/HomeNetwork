@@ -1,3 +1,19 @@
+# Build 2D.1 — physical switch layout and orientation
+
+Source commit: 6ad6ed9d4a3111221e59828676d354811147e918.
+- Build 2C.5 equipment-selection correction accepted by user on December 2. Basic wizard complete for now.
+- New physical-style switch faceplate with numbered Ethernet sockets and clear assigned/empty/unverified symbols, counts and accessible labels.
+- Four port arrangements: paired (odd over even), reverse paired, sequential two rows and single row.
+- Four mounting orientations (0/90/180/270 degrees), saved per switch. Rotate button changes only display coordinates; port numbers and existing assignments remain unchanged. Text remains upright. Wide faceplates scroll horizontally on phones.
+- Existing switches keep their stored arrangement, default to horizontal if no orientation exists. Existing inventory schema and storage key retained.
+- Syntax and mock tests passed: 112 layout/rotation/count combinations, position uniqueness and bounds, expected orientation coordinates, port rendering/links, assignment preservation and schema validation.
+- Generic Ethernet faceplate, not model-specific hardware artwork. Actual mobile/browser rendering and Pages deployment not yet independently verified.
+
+## Where we stopped
+User to refresh to Build 2D.1, open Devices → Switches and test the current port map. Rotate four times, confirm the same numbered ports retain their assignments, tap an assigned socket, try alternate arrangements in Edit, verify scrolling and persistence after reload. Export private backup first. No migration or port speed/PoE changes yet.
+Next after acceptance: switch specifications and per-port capabilities (speed, PoE, uplink type, managed settings), then safe move/swap workflows preserving device records and cable labels. Continue existing backlog for patch panels, encrypted configuration backups and advanced management. Never publish household inventory or credentials.
+
+## Earlier checkpoints
 # Build 2C.5 — equipment selection bug fix
 
 Source commit: 4b7c0552e3c7cbdd814f947429e725ed14b1009c.
