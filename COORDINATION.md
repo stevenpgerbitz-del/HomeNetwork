@@ -1,3 +1,15 @@
+# Build 2D.3.1 — visual destination-port picker (trial)
+
+Source commit: e74f2340042a07ffcbb2071b0ca909fd36712f8c.
+- User found the migration destination dropdown clunky on mobile, approved a compact interactive switch mockup without a separate port-status section, and requested a live trial with possible rollback.
+- Replace destination port dropdown with a numbered compact switch grid (eight columns, six on narrow screens), using existing color/symbol conventions, tap selection and a clear outline. Display only selected port number and Available or connected device name (Uplink where relevant). Optional information icon opens color/symbol reference without abandoning selection. Destination switch dropdown appears only when multiple switches exist.
+- Source, restricted and otherwise invalid destinations are disabled using existing migrationPlan validation. Occupied valid ports offer Preview swap; available ports offer Use port N. Both lead to the existing preview/confirmation, not immediate changes. Back restores selected destination. No migration logic, data schema or physical view changes.
+- JavaScript syntax and 16 mock checks passed: rendering 24 ports, disabled source/faulty/reserved/unknown/admin-disabled ports, valid swap/move, selected styling, concise labels, color reference, no data mutation. Actual mobile interactions, visual rendering and Pages deployment not independently verified.
+- Previous source commit e78482a735df7676f501f2f14a9514de987a2b97 is the rollback reference for the old dropdown; revert only the UI change if requested, retaining user inventory and migration safety.
+- Test: refresh to 2D.3.1, assigned port → Move / swap connection, choose empty port or occupied port, check selection, info icon, preview/back/cancel, confirm a test move, verify references. Try another switch if available. Existing 2D.3 restrictions still apply. No new project started.
+
+---
+
 # Build 2D.3 — safe connection migration
 
 Source commits: 7d69a4c32b466f6c76de72a44388ffb2807e75a5 and e78482a735df7676f501f2f14a9514de987a2b97.
