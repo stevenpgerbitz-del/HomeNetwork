@@ -1,3 +1,19 @@
+# Build 2D.2 — switch and port specifications
+
+Source commit: d1e42a34dfc3fac1b1700e54c0f5cb2c5ba3066d.
+- User approved 2D.1 horizontal and vertical faceplate appearance. Persistence after refresh still to be confirmed.
+- Switch editor: optional default maximum speed/socket type, PoE capability and total budget, management address, firmware, serial, mounting type. Existing management type retained.
+- Port editor: optional maximum speed, actual negotiated speed, socket/media, purpose (including uplink), per-port PoE capability and usage, duplex, administrative state, VLAN notes and technical notes. Defaults do not imply every port supports PoE; individual overrides supported.
+- Switch cards display recorded specifications, manufacturer/model text on the faceplate, an uplink arrow, and port specification details for assigned connections. Centered faceplates and overflow-only scrolling hint.
+- Existing storage key/schema and port IDs/assignments retained; specifications also recordable on empty ports. Documentation only, not live configuration or discovery. Socket artwork remains generic RJ45-style even for fiber ports.
+- Initial patch attempts stopped before publishing due to unmatched source anchors. Corrected patch passed syntax and mock tests: preserved assignments/labels/extra fields, empty-port metadata, defaults, card and editor markup, schema and layout.
+- Actual browser/mobile display, resize behavior and live Pages deployment not independently verified.
+
+## Where we stopped
+Refresh to 2D.2; Devices → Switches → Edit → Switch specifications. Set model, default speed/socket and optional PoE details. Tap an assigned port, expand Port specifications, record an uplink or speed override, then save and verify existing label/destination. Try an empty port, rotate, refresh, and confirm values remain saved. Export a private backup first.
+Next after acceptance: safe move/swap between ports/switches (preserve device identity and cable references; do not move physical port capabilities with a device), then patch panels and cable labeling. Full VLAN configuration, encrypted config backups, and multi-interface support remain future work. No real household inventory committed.
+
+## Earlier checkpoints
 # Build 2D.1 — physical switch layout and orientation
 
 Source commit: 6ad6ed9d4a3111221e59828676d354811147e918.
