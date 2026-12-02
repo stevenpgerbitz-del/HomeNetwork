@@ -1,3 +1,15 @@
+# Build 3A.1 — physical patch panel port labels
+
+Source commit: ad9feaab9375a476f561d43892f6188ffde6173e.
+- User tested 3A and showed a configured 12-port basement patch panel. Requested independent labels such as M, L1, L2, with optional friendly descriptions. Physical port numbers remain fixed.
+- Tap a patch panel port to edit Label / Jack ID (32 characters) and Friendly description (160 characters). Save port or Save & next port for rapid sequential entry. Both physical and compact maps display the label, with full label and description in port details and hold preview. Longer labels truncate visually, not in stored data. Slightly enlarge patch-panel sockets only; no switch map change.
+- Store optional panelPorts keyed by physical port number on existing patch-panel device. Labels can exist before a cable mapping; label alone does not increment mapped count. Keep cable IDs/labels separate, no guessed labels or automatic mapping. Repeated real-world labels permitted. Prevent reducing panel count past labeled ports. Existing JSON backups remain compatible.
+- Syntax and 22 mock checks passed including labeling, trimming, escaping, map display, unmapped count, range/length checks, clear label, existing cable records, shrink guard, editor markup and backup round trip. Actual save/next interaction and visual layout require browser testing. No change to port migration or cable mapping logic.
+- Test: Devices → Patch Panels → tap a port, enter actual physical label and description, Save & next port, confirm map and reopened editor; try Compact/rotation and hold. User's actual positions are not assumed.
+- Next: Build 3B Cable Mapping wizard with bidirectional start, remembered context, repeat actions, stable references and partial mapping as agreed. Use saved physical labels as suggestions only; don't conflate cable identifiers with port labels. No formal standards compliance claim.
+
+---
+
 # Build 3A — patch panel foundation and port editor cleanup
 
 Source commit: 01e7eff3f578e2ad3e5a5cacd7e9068e7eee09df.
