@@ -1,3 +1,19 @@
+# Permanent design requirement — industry standards first (December 2, 2026)
+
+- Use applicable published industry standards and recognized vendor-neutral terminology before inventing our own formats, symbols, labels or data models. Verify the relevant standard and revision during feature design; record the references in Help & Reference and implementation notes. Do not claim formal compliance without verification.
+- Ethernet and PoE: IEEE 802.3; retain recognizable BASE-T designations, PoE types and legacy amendment references. Separate supported capability, configured settings and observed operational state. Wireless: IEEE 802.11 plus recognized Wi-Fi Alliance names where applicable. VLANs and bridging/STP: IEEE 802.1Q; link aggregation/LACP: IEEE 802.1AX. IP addressing and protocols: applicable IETF RFCs (e.g. RFC 4632 CIDR, RFC 2131 DHCPv4).
+- Structured copper/fiber cabling: applicable ANSI/TIA-568 and ISO/IEC 11801 families. Infrastructure identifiers, labeling and records: ANSI/TIA-606; verify applicable class and edition before implementing Build 3. Preserve legacy/custom labels separately from standardized identifiers.
+- Use vendor-specific terminology only where needed and identify its vendor. Model-specific port numbering/arrangements should follow manufacturer documentation. Do not imply that an inventory assignment is a live link or that an empty socket has been physically tested.
+- There is no assumed universal switch UI color scheme. Build 2D.2.1 uses an application legend inspired by common equipment status conventions; blue uplink, purple reservation and other custom states are app conventions, not IEEE-defined indicators. Verify manufacturer-specific LED meanings if modeling actual equipment. Accessibility target: WCAG 2.2 AA; do not rely on color alone, use readable labels, symbols, accessible names and contrast. No formal WCAG compliance claim yet.
+- Where no applicable standard exists, use recognizable common conventions, explicitly document our choices and keep them consistent across the app, maps, exports and reports. Plain-English explanations supplement, not replace, technical terms.
+- Apply a standards review to every new build and review existing features incrementally; do not silently rewrite existing inventory or claim current implementation is fully compliant.
+
+Reference starting points: https://www.ieee802.org/3/ ; https://www.ieee802.org/11/ ; https://1.ieee802.org/maintenance/802-1q-2022-rev/ ; https://1.ieee802.org/tsn/802-1ax-rev/ ; https://tiaonline.org/standard/tia-606/ ; https://www.rfc-editor.org/info/rfc4632/ ; https://www.rfc-editor.org/info/rfc2131/ ; https://www.w3.org/TR/WCAG22/ .
+
+This is a project policy update, not an application code change. Build 2D.2.1 remains under acceptance testing.
+
+---
+
 # Build 2D.2.1 — accessible switch management refinement
 
 Source commits: f8fd1c12ecce6a688c21f6f76dd5596a593391ad, b7517e929c97a18e6403a0b32653039484c3a085.
