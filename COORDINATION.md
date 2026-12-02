@@ -1,3 +1,14 @@
+# Future separate project — field installation documentation (backlog only, December 2, 2026)
+
+Working concept, not started: a simple point-and-click mobile-first installation report app for fiber, cable and other network field technicians, based on reusable Home Network Audit components after the current project is completed.
+- Record customer/work order and technician, installed equipment (ONT/modem/router/switch), service entry, device locations, cable paths and both endpoint ports. Capture photos at each relevant step.
+- Optional technician notes: what was done, why, customer guidance and recommendations. Record appropriate installation verification/test results when available; do not infer measurements.
+- Generate a professional customer-facing report with photos, connections, notes and results, save/print PDF and support email delivery. Explore compatible inventory export for Home Network Audit. Keep workflow simple and offline-capable; protect customer information.
+- Potential pilot: user's former employer may be willing to evaluate the app. No commitment or outreach yet.
+- Reuse industry-standard terminology, accessibility, data models and reporting where appropriate. Scope and product name to be decided later. No code, new repository or separate development work until current Home Network Audit project is complete and user authorizes it.
+
+---
+
 # Build 2D.2.2 — compact switch view and quick previews
 
 Source commit: 365abf6ed9754251ada826001fd28620af2bf793.
