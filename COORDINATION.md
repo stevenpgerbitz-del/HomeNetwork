@@ -1,3 +1,14 @@
+# Build 2D.3.2 — destination eligibility correction
+
+Source commit: 062cd110b596775c6d73fc87af5c2224f79afb64.
+- User's mobile screenshot showed all destination ports dimmed when moving a router from port 2. Exact local-data rejection is unconfirmed (private inventory not accessible).
+- Same-switch moves/swaps now preserve upstream device/switch IDs, updating only a matching port reference; unrelated upstream topology and pre-existing topology discrepancies no longer block a port-only move. Cross-switch topology checks remain. Conflicting source-port references, duplicate assignments, cable conflicts and unavailable destinations remain protected.
+- Ineligible ports are still unavailable for migration, but tapping them explains the validation failure instead of doing nothing. If every destination is ineligible, show the common reason or prompt to tap for details. Valid ports retain the visual picker.
+- Syntax and 13 mock checks passed, including representative wizard topology, legacy upstream mismatch, same-switch swap, cross-switch upstream restrictions, conflicting port references, faulty ports and diagnostic markup. First write rejected an extraneous argument; corrected and committed.
+- Refresh to 2D.3.2 and retry port 2 → available port. If still blocked, capture the exact message below the picker. No private inventory changes or live phone verification.
+
+---
+
 # Build 2D.3.1 — visual destination-port picker (trial)
 
 Source commit: e74f2340042a07ffcbb2071b0ca909fd36712f8c.
