@@ -1,3 +1,14 @@
+# Build 2C.5 — equipment selection bug fix
+
+Source commit: 4b7c0552e3c7cbdd814f947429e725ed14b1009c.
+- User found that changing Fiber ONT to Cable modem still displayed Fiber ONT in the router connection prompt and network preview. Cause: existing device records retained the original generic name.
+- Update automatically generated modem/router names when the selection changes, preserving IDs, links, custom names and advanced details. Display labels use the selected equipment type, including when an old record has a stale generic name.
+- Preview avoids duplicate combined-equipment entries and skips equipment that the user explicitly says is not present. Ethernet handoff and unknown equipment do not create a new modem link.
+- Syntax and mock checks passed: Fiber ONT → Cable modem, no duplicate device, same upstream ID, legacy mismatch, custom name/model preservation, router type change, Ethernet handoff and schema validation.
+- User to refresh and verify Build 2C.5, then use Back to select Cable modem and Next to check the router prompt and preview. No inventory reset needed. Previously entered model/details are retained; review them if the actual hardware changed. Live deployment and mobile interaction remain unverified.
+- Build 2D switch management remains next after user acceptance.
+
+## Earlier checkpoints
 # Build 2C.4 — final basic wizard cleanup
 
 Source commit: e4126e8b688625cb9c5257a1ac01f0a67bb65e55.
