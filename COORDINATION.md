@@ -1,3 +1,24 @@
+# Build 2C.1 — polish update
+
+Source commit: d0b701c4ef249fa0eacbc87db92164a4fd957814.
+- Friendly dashboard labels and separate Internet, Local network and Wi-Fi cards.
+- Completed setup banner removed from Home; review setup remains available in Settings. Unfinished setup still offers resume.
+- Advanced hardware, IP, operating mode, wireless, DHCP, and Wi-Fi/guest settings organized into smaller collapsible groups.
+- Network wizard header and action footer stay in place while question content scrolls.
+- Existing schema, local-storage key and functionality retained.
+- JavaScript syntax and mock DOM tests passed for dashboard, offline mode, completion/resume, advanced sections, wizard markup, and schema validation.
+- Real mobile layout and Pages deployment still require confirmation. Export backup before testing. No passwords collected until secure storage is available.
+- Next: Build 2D — switch configuration, visualization and orientation, followed by port/device migration.
+
+## 2C.1 acceptance checks
+- Refresh and confirm Build 2C.1.
+- Home displays friendly labels and grouped cards; no raw program keys.
+- Completed wizard is available in Settings, not promoted on Home.
+- Unfinished setup can resume.
+- Open advanced sections on phone and confirm navigation remains visible and fields remain editable.
+- Verify saved inventory, port assignments and maps are unchanged.
+
+## Previous build and backlog
 # Home Network Audit — coordination
 
 ## Current build: 2C
