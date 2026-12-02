@@ -1,3 +1,24 @@
+# Build 2D.2.1 — accessible switch management refinement
+
+Source commits: f8fd1c12ecce6a688c21f6f76dd5596a593391ad, b7517e929c97a18e6403a0b32653039484c3a085.
+- Shared location picker for switch/device editors and wizard, including existing switch/device/cable locations and new custom locations.
+- Unrecorded sockets now default to empty/available. Explicit legacy unknown statuses and existing assignments are retained. Empty does not mean physically tested.
+- Connection status is separate from condition: operational, intermittent, faulty, reserved, not tested; administrative disable remains a separate setting. Condition/reservation notes and existing assignments can coexist. Restricted or unverified ports are excluded from ordinary wizard assignments; direct documentation of an existing connection on a restricted port requires confirmation when newly assigned.
+- Compact ports retain their original 42 × 54 CSS pixel dimensions. Color and symbol pairs: blue U uplink, green ● assigned, dark slate – available, amber ! intermittent, red × faulty, purple R reserved, near black D disabled, light gray ? unknown. Condition/restriction takes priority. Uplink color is a documentation convention, not a universal hardware LED standard. Accessible names, hover titles, matching connection tags, legend and Settings → Help & Reference → Colors & symbols. No color-only indicators. Accessibility is a permanent project requirement.
+- Switch maximum speed/media inherited unless overridden; actual negotiated speed is never guessed. PoE settings shown conditionally: switch budget and explicit default individual port capability, per-port override, recorded draw and use, plus mode/priority/limit for smart/fully managed switches. A switch-wide PoE capability alone does not imply all ports support it. Recorded draw is labeled partial when incomplete; remaining budget is an estimate from recorded data, not live telemetry. Hidden switch PoE defaults preserved.
+- Vertical orientations show faceplate at left, switch specifications/legend/connection list at right; horizontal orientations show the same info below; narrow screens stack. No extra socket height. Dashboard capacity counts use implicit empty ports and distinguish restricted/unverified ports.
+- JavaScript syntax and 22 mock checks passed across both commits: default empty, speed inheritance, no invented link speed, PoE inheritance/override, assignment and cable label preservation when marking faulty, reservations, empty-port metadata, invalid power values, explicit unknown priority, 24-port rendering, orientation-dependent markup and shared locations, schema compatibility and dashboard. Real browser behavior, mobile appearance, form interaction and live Pages deployment still require user verification.
+- Existing storage key/schema retained. No household inventory or credentials committed. This is documentation, not remote switch configuration.
+
+## Where we stopped
+Export a private JSON backup; refresh to Build 2D.2.1. Test custom location reuse, port speed inheritance/override, PoE conditional fields, reserve/faulty/disabled states (including an existing assigned port), empty defaults, and rotate horizontal/vertical to check layout and matching colors. Check Settings → Help & Reference. After acceptance, Build 2D.3 safe move/swap with device and cable-reference preservation; physical port specifications stay with the port. Current direct port editing does not yet reconcile all device upstream/cable references; use caution when removing or reassigning existing connections until 2D.3.
+
+## Backlog decisions
+- Network-wide VLAN inventory (ID/name/purpose/subnet), access/trunk/hybrid, tagged/untagged/excluded memberships and PVID, LAG/LACP, STP/RSTP/MSTP, mirroring, QoS, port security, SNMP documentation: dedicated advanced managed-network milestone, not 2D.2.1. No remote equipment configuration.
+- Full offline Help & Reference: getting started, glossary, switches/cabling, backup and recovery, user manual, what's new. Color customization later. Use Devices in everyday UI, nodes only in advanced topology context.
+- Preserve roadmap for patch panels, device profiles, encrypted configuration/credential storage, maps, reports and disaster recovery.
+
+## Earlier checkpoints
 # Build 2D.2 — switch and port specifications
 
 Source commit: d1e42a34dfc3fac1b1700e54c0f5cb2c5ba3066d.
