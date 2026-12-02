@@ -1,3 +1,19 @@
+# Build 2D.3 — safe connection migration
+
+Source commits: 7d69a4c32b466f6c76de72a44388ffb2807e75a5 and e78482a735df7676f501f2f14a9514de987a2b97.
+- Assigned port editor has Move / swap connection. Select destination switch and port, preview, then explicitly confirm move or swap. Only saved port details are used; save edits before starting. Cancel/back does not commit. Confirmation rechecks inventory; storage failure restores prior in-memory inventory.
+- Move to available port or swap with occupied port, including supported cross-switch moves. Device IDs, destination descriptions, cable labels and connection purpose travel with connection; update matching existing upstream device references and cable records, preserving other record information. Do not invent missing topology references.
+- Socket maximum speed, media, installed transceiver, PoE capability/configuration, duplex, admin state, VLAN notes, physical condition and port notes stay with the physical port. Negotiated speed and actual PoE use/draw cleared at affected ports for re-verification. Warn about different speeds/media, PoE compatibility and existing config.
+- Faulty/restricted source can be moved out to available port, but cannot be swapped into. Reject restricted or unverified targets, occupied targets with incomplete records, orphan/ambiguous cable records, conflicting upstream references, duplicate device assignments, self-link and detected circular upstream relationships. Cross-switch uplinks requiring topology changes are deliberately deferred; same-switch uplinks with consistent records supported.
+- Direct port edits cannot create duplicate device assignments or silently remove/reassign connections with linked records. Dedicated unlink workflow remains pending. Migration does not remotely reconfigure equipment, does not establish new physical links, and does not infer missing upstream references.
+- JavaScript syntax and 43 mock data/logic checks passed across two commits (35 + 8), including move/swap, immutability before confirmation, cable/identity preservation, physical specs, invalid destinations, conflicting references, cycle checks and copy-on-write. One follow-up patch attempt stopped on unmatched redundant anchor before publication; corrected and checked. Real dialog behavior, storage failure path, mobile rendering, and live Pages deployment not independently tested.
+- Existing schema and local storage key retained; no private inventory committed. 2D.2.2 screenshot testing accepted by user; keep existing compact/physical views and on-demand port info.
+ 
+## Acceptance / next step
+Export a private JSON backup first. Refresh to 2D.3. Open Devices → Switches → tap an assigned port → Move / swap connection. Choose an unused port on same switch, preview and cancel to check no changes. Repeat and confirm if using a test connection. Check moved device/cable labels and original physical settings; test swap with two test connections and move across two switches if available. Check reserved/faulty target blocked, source faulty move allowed, maps and cable records, and persistence after refresh. Avoid changing actual production connections unless intended; app only documents changes. No automatic undo yet; backup or reverse supported moves, re-enter cleared measurements. Next: refine any issues, then Build 3 patch panels and structured cabling labels (verify applicable ANSI/TIA-606 / cabling standards before designing). Future installer app remains backlog only. Keep one project at a time.
+
+---
+
 # Future separate project — field installation documentation (backlog only, December 2, 2026)
 
 Working concept, not started: a simple point-and-click mobile-first installation report app for fiber, cable and other network field technicians, based on reusable Home Network Audit components after the current project is completed.
