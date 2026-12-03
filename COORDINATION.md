@@ -1,3 +1,17 @@
+# Build 3B.4 — full cable path visualization
+
+Source commit: b1d9ada1b02c29ecf10d826bfbfc7cffdc1fc734.
+- After the successful 3B.3.1 desktop wiring test, user authorized proceeding and delegated decisions about ideas from their friend's Network Setup Wizard mockup.
+- Preserve the tested physical switch/panel SVG, lead geometry, port migration, storage schema and cable mapping workflow. Selecting a saved cable now opens an illustrated full-path diagram immediately below the equipment diagram, with switch/port, patch panel/port and socket label, wall outlet ID/location, and endpoint name/type/location. Tappable known switch and panel ports open original port editors, outlet opens the cable mapping wizard, endpoint opens existing device editor. Direct routes omit panel/outlet; uncertain routes and missing references show unknown nodes and dashed links. Conflicts remain flagged and all path segments marked for review. Solid lines signify recorded path, not a live test or cable certification.
+- 41 simulated checks passed: complete path and recorded IDs, partial and unknown paths, direct route, legacy panel name, duplicate conflict, escaped input, edit actions, selected/cleared view, port updates, no data mutation. Actual browser/mobile rendering and navigation still need testing. Full path is a separate selected-cable diagram below the physical equipment SVG; no literal continuous line joining the two diagrams yet. No private inventory or friend's source code published.
+- Test Maps → Wiring view → select a saved cable → inspect the full path below; tap switch/panel/device nodes; confirm unknown outlet is shown as incomplete; try direct path and Clear selection. Rollback source: 7ba3d381552b71123cc776cb82115a826be167c4.
+
+## Agreed collaboration backlog
+- Adapt ideas from friend's mockup (independent implementation; obtain permission before copying actual source into public repository): 3C.1 illustrated wizard choices, plain-language hints, larger touch targets; 3C.2 room-first documentation with multiple outlets/devices per room and bulk panel labeling; 3C.3 still-to-check list, occupied-port names, planned/installed distinction. Keep actual equipment sizes unknown until documented, no four-switch cap, separate PoE and management type, do not assume wireless backhaul. Build 5 encrypted backups after security review; Build 6 logical map alongside existing physical view, potential speed-capability warnings distinguished from negotiated speeds; Build 10 responsive aesthetic polish with accessible symbols/text alongside color. Keep customer installation workflow for separate installer project.
+- User prefers incremental builds and preview/testing before next change; do not replace the current app/data model with mockup.
+
+---
+
 # Build 3B.3.1 — correct visual cable lead routing
 
 Source commit: 7ba3d381552b71123cc776cb82115a826be167c4.
