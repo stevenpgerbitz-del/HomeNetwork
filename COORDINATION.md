@@ -1,3 +1,15 @@
+# Build 3C.1 — Room-first documentation
+
+Source commit: 8fbb52145d57370af836e33910c0c046b8f735a9.
+- User requested room-first documentation, device icons, wired/wireless connections, and emphasized the friend's mockup's simplicity for ordinary homeowners. Room View is accessible from Home quick actions and Devices → My rooms. Existing device locations automatically form room groups; explicit room names may be added before devices. Case-insensitive room grouping, no duplicate inventory, unknown locations grouped separately.
+- Open a room to see illustrated device cards, owner, connection label and counts. Add a new device with illustrated type choices, name, owner and plain-language connection options (network cable, Wi-Fi, shared dock, not connected, not sure). Or use an existing device and set its location, with confirmation for moves from another room. Moving a device's recorded location does not rewrite cable-route records or port assignments. No new inventory database. Optional rooms array validated and included in existing backup; old backups remain compatible.
+- View connection from device card: show actual recorded cable paths, switch-port assignments and upstream equipment; open existing wiring trace for saved cable, or launch existing mapping wizard for a wired device without cable record. Only seed a port when a unique existing assignment is recorded. Do not infer Wi-Fi AP or router; show unknown if missing. Flag wireless records with cable/port assignments for review (multiple interfaces possible). No live discovery.
+- 27 simulated checks passed: case grouping, empty/unknown rooms, counts/icons, actual and unknown upstream references, saved cable trace, assigned ports, simple add and existing-device UI, old/new backup validation, navigation entry points, no rendering mutations and connection conflicts. Real form submissions and responsive browser behavior still need user testing. Room View is not yet a floor plan or an outlet inventory; People View and Easy/Advanced mode remain next-stage work. Friend's actual source code not copied into repo.
+- Test Home → My rooms → open existing room → View connection on wired/wireless device, add an empty room, add a test device or select an existing unassigned device, verify Devices shows the same record. Export a private backup before testing on actual inventory. Rollback source: b1d9ada1b02c29ecf10d826bfbfc7cffdc1fc734.
+- Keep ordinary-user interaction simple; advanced controls remain available separately. Version 1.0 scope remains bounded.
+
+---
+
 # Version 1.0 scope and usability direction — December 3, 2026
 
 User reported Build 3B.4 working. Keep it as the tested baseline. User wants to finish Home Network Audit rather than continually expand scope, and requested an easy setup experience with sufficient advanced features for technical users. Proposed implementation direction for review:
