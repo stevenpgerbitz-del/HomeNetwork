@@ -1,3 +1,12 @@
+# Build 3C.2 testing finding — switch-to-switch links
+
+December 3, 2026: user could not connect a second 5-port switch to the first 24-port switch's port 24 in Maps. Existing port editor supports a device asset or free-text destination, but not a paired switch-port reference. This is a core 1.0 documentation gap, not user error. A one-sided destination note is a temporary workaround only; do not assume the remote port from the screenshot.
+- Prioritize a separate switch-to-switch connection refinement before Easy/Advanced work. Proposed UX: tap a port → Connect to another switch → select target switch and exact target port → review/save both ends. Show linked switch and port in both port views and topology. No duplicate device assets or inferred endpoints. Preserve roles separately: downstream and uplink are topology designations, not automatically determined by port numbers.
+- Need explicit review of atomic save/unlink, occupied/restricted/unverified ports, existing cable and device assignments, legacy one-sided notes, migration, deletion, count shrink, backup import validation, and avoiding self-links/accidental loops. Preserve existing mapping logic and require intentional review for existing uplink replacement; do not silently overwrite.
+- No source changes in this note. Browser screenshot confirms the existing maps UI but does not confirm the physical remote port. Preview and test incremental refinement before shipping.
+
+---
+
 # Build 3C.2 — People View
 
 Source commit: e0b2a2a2ab9d3850a113b8e069e4612dee3e6cf7.
