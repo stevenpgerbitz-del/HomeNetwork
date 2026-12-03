@@ -1,3 +1,13 @@
+# Build 3B.3.1 — correct visual cable lead routing
+
+Source commit: 7ba3d381552b71123cc776cb82115a826be167c4.
+- User's live desktop screenshot showed switch port 7's line emerging below port 8. The previous SVG used the correct port center but drew behind the socket in the next row, creating a false visual endpoint.
+- Increase column spacing in Wiring view only. Leads from ports facing the gap exit directly; ports with an intervening row exit sideways into a dedicated inter-column gutter, then run to the connecting lane. Apply symmetrically to switch and panel, respecting rotations and physical layouts. Draw visible endpoint dots on the actual port boundaries; selected cable rendered last. Narrow line hit area to fit the gutter.
+- 405 simulated geometry/render checks passed: explicit 7-to-panel-2 case, 16 combinations of layout/orientation, 192 connections checked for correct endpoint boundaries and no unrelated port rectangle intersections, visible endpoint dots and no inventory mutations. Live desktop/mobile visual verification still needed. Shared routing gutters may overlap with dense rotated equipment; use Trace only to isolate a cable. No cable record, port assignment, physical equipment view or migration changes. Rollback source: e7a9ba8c7c257cf21b1f61af06f4e9456668b4b8.
+- Test Maps → Wiring view, verify 7's cable leaves 7's side, not 8's bottom; click and trace. Confirm port 6's line remains correct.
+
+---
+
 # Build 3B.3 — Wiring View trial
 
 Source commits: 5f73c6c3929a87921ecbe0ef23023f332d9f10a6 and e7a9ba8c7c257cf21b1f61af06f4e9456668b4b8.
