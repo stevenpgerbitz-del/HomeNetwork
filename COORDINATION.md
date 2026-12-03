@@ -1,3 +1,13 @@
+# Build 3C.1.1 — Compact room device wizard
+
+Source commit: 037451165c745d5cc74c9cba535ed9bf8cf28ce2.
+- User's desktop screenshot showed the Add device form stretching almost the entire screen height with 17 equipment choices above the identity fields. Replace it with a smaller, three-step wizard (device type, name/owner, connection).
+- First screen offers six common household device types; More device types exposes all remaining eleven options. All original types retained. Narrower dialog, progress indicator, Back/Next, and Cancel. Unknown connection remains an explicit option. Room remains preselected. Draft values retained when going back; device saved only on final submit. Same existing inventory and stable ID; duplicate-name confirmation unchanged.
+- 15 simulated checks passed: common/more choices and full type coverage, separation of questions, restored values, progress and actions, escaped input, wizard opens, no writes on opening, room actions preserved. Browser/mobile sizing, actual Back/Next behavior and save/cancel need user testing. More types screen can still scroll on small displays; no promise that every screen will fit all devices.
+- Test Home → My rooms → select room → Add device. Check initial dialog size, More device types, Back, name/owner, connection, Save; verify same device in room and inventory. Rollback source: 8fbb52145d57370af836e33910c0c046b8f735a9. No other feature changes.
+
+---
+
 # Build 3C.1 — Room-first documentation
 
 Source commit: 8fbb52145d57370af836e33910c0c046b8f735a9.
