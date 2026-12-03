@@ -289,7 +289,7 @@ function wiringDiagram(s,p,links,selectedId='',traceOnly=false){
 function wiringView(){
  const links=wiringLinks(),drawable=links.filter(x=>x.drawable),panels=data.devices.filter(d=>d.type==='Patch panel'&&patchConfigured(d));let sw=data.switches.find(x=>x.id===wiringSwitchId),p=panels.find(x=>x.id===wiringPanelId);
  if(!sw)sw=drawable[0]?.sw||data.switches[0];if(!p)p=drawable.find(x=>x.sw.id===sw?.id)?.panel||panels[0];
- if(!sw||!p)return panel('Wiring view','<p class="compact">Add a switch and configure a patch panel to see their wiring diagram. You can still inspect saved cable paths below.</p>'+wiringCableList(links));
+ if(!sw||!p){const selected=links.find(x=>x.c.id===wiringSelectedId);return panel('Wiring view','<p class="compact">Add a switch and configure a patch panel to see their wiring diagram. You can still inspect saved cable paths below.</p>'+(selected?wiringDetails(selected):'')+wiringCableList(links))}
  const select=(id,label,items,value)=>'<label>'+esc(label)+'<select id="'+id+'">'+items.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===value?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>';
  const pair=drawable.filter(l=>l.sw.id===sw.id&&l.panel.id===p.id);
  const selected=links.find(x=>x.c.id===wiringSelectedId);
