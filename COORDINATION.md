@@ -1,3 +1,16 @@
+# Build 3C.2 — People View
+
+Source commit: e0b2a2a2ab9d3850a113b8e069e4612dee3e6cf7.
+- User said the smaller Build 3C.1.1 form was better and approved moving to People View. Preserve compact, illustrated, plain-language interactions.
+- Home and Devices now have My people. Group existing device records by recorded owner, case-insensitive; retain Shared household as a distinct group and Owner not recorded separately. Optional explicit people list supports adding a person before any devices, and owner pickers include these names. No extra device copies; same stable IDs and records. Existing name-based owner fields remain the source of truth. People names are grouped, not unique identity profiles; same names need distinct nicknames to distinguish.
+- Person cards show device count; person detail shows device-type counts, each device's room and connection, and existing Edit/View connection actions. Add device reuses 3C.1.1 compact three-step wizard with owner preselected and optional room picker. Use existing device sets owner only, with confirmation if changing an already recorded owner; does not touch location, port assignment, cable or topology. Shared household works similarly. Unknown owner group is informational, not an assignment target.
+- Optional people array validated on import and included in ordinary JSON export. Old backup schema remains compatible. No private household records committed.
+- 21 simulated checks passed: group separation and case matching, empty people, escaped action key, locations across rooms, shared actions, picker inclusion, owner/location wizard variants, assignment choice list, nonmutating rendering, backup compatibility, invalid input rejection. Actual form submissions, save/reassignment, and desktop/mobile layout need browser testing.
+- Test Home → My people → Add person → Add device or Use existing device → verify same device in Room View and Devices. Check Shared household and missing-owner groups. Export private backup before editing actual records. Rollback source: 037451165c745d5cc74c9cba535ed9bf8cf28ce2.
+- Next candidate: Easy/Advanced presentation with shared inventory, subject to user testing. Keep 1.0 scope bounded.
+
+---
+
 # Build 3C.1.1 — Compact room device wizard
 
 Source commit: 037451165c745d5cc74c9cba535ed9bf8cf28ce2.
