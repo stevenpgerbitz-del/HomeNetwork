@@ -1,3 +1,14 @@
+# Version 1.0 scope and usability direction — December 3, 2026
+
+User reported Build 3B.4 working. Keep it as the tested baseline. User wants to finish Home Network Audit rather than continually expand scope, and requested an easy setup experience with sufficient advanced features for technical users. Proposed implementation direction for review:
+- Easy mode by default: plain-language illustrated setup, room-first documentation, device type/name/owner/location, Ethernet/Wi-Fi/unknown, basic equipment and connection maps, skip unknowns and revisit later.
+- Advanced mode: expose detailed equipment, addressing, identifiers, actual port and cable mapping, existing switch/patch-panel controls and other technical fields. Same inventory, same stable IDs, same maps; switching modes must never clear, duplicate or hide existing records from exports. Technical fields optional; do not invent missing information. Use progressive disclosure, not two separately maintained applications.
+- Room and People views group existing inventory records by location and owner; support multiple devices/outlets per room, shared/unassigned owner, and unknown connection type. Wired devices link into existing cable tracing; wireless associations must be recorded rather than inferred. Manual device identity fields first; multiple interfaces and randomized MACs considered in later discovery work.
+- Proposed 1.0 release gate: easy setup and advanced editing, Room/People views, manual device identification, existing physical wiring and logical maps, cable tracing, backup/restore, printable reports, responsive accessible polish, desktop/mobile tests. No automatic scanning, broad router integrations, advanced VLAN/LACP/STP management, or separate installer workflow required to ship 1.0. Preserve those in future-release backlog. Encrypted backup and credential handling require security review; avoid storing credentials merely to meet release scope.
+- Next incremental build candidate: Room View using existing inventory, followed by People View and easy/advanced presentation. Preview one change at a time and test each build. No application source changes in this coordination update; exact mode controls and release gate remain proposed pending review.
+
+---
+
 # Build 3B.4 — full cable path visualization
 
 Source commit: b1d9ada1b02c29ecf10d826bfbfc7cffdc1fc734.
