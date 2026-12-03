@@ -1,3 +1,15 @@
+# Build 3B.3 — Wiring View trial
+
+Source commits: 5f73c6c3929a87921ecbe0ef23023f332d9f10a6 and e7a9ba8c7c257cf21b1f61af06f4e9456668b4b8.
+- User approved stacked switch/patch-panel virtual wiring closet concept after testing 3B.2. Maps now toggles between original Equipment view and Wiring view. Wiring view draws one selected switch/panel pair at a time with real port arrangement and orientation. Scroll for larger equipment. Defaults to a saved connected pair when available.
+- Draw SVG cable lines solely from saved cable records with valid unique switch/panel endpoints (stable IDs, or unambiguous legacy panel name). No guessed connections. Duplicate port references, missing/ambiguous equipment, out-of-range ports, contradictory direct routes or conflicting recorded device references are flagged for review, not drawn. Partial/direct paths remain in list and details without fabricated panel lines.
+- Tap line or mapped port, or choose saved path in list, to highlight selected connection and its ports and display switch → panel → wall outlet → device path with label status and edit mapping action. Trace-only toggle hides other lines and dims unrelated ports; clear restores view. Unmapped ports open original editors. Keyboard activation on diagram elements. Diagram recalculated on render, including saved migration changes.
+- 25 simulated checks passed (24 geometry/render/selection/conflict checks plus partial-only detail check), including exact endpoints, rotation, duplicate suppression, legacy matching, movement following saved records, preserved inventory, and absent equipment pair. Real browser/mobile taps, SVG scrolling, visual density and live Pages deployment not independently verified.
+- First version focuses on one switch/panel pair rather than a whole-rack layout. Cable lines are schematic, not physical cable routing or live network state. View/trace selection is session-only. No schema changes or private inventory uploaded. Existing equipment view, mapping workflow and migration safety unchanged.
+- Test Maps → Wiring view; select actual switch and patch panel; inspect saved mapped line; click line/port, trace only, clear; inspect partial paths; return Equipment view. Use private backup before testing real moves. Rollback source before this build: f66409892f08921b7fece85763cef472948b2a68.
+
+---
+
 # Build 3B.2 — simpler cable identification and optional verification
 
 Source commit: f66409892f08921b7fece85763cef472948b2a68.
