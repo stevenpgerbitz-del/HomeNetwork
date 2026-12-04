@@ -1,3 +1,13 @@
+# Build 3C.4.3 — Direct category entry
+
+Source commit: 54aff20cc0f22539630208448051ec803634cdc3.
+- User requested all Devices categories support direct entry if the network wizard is skipped, with the same centered Add button as Internet. Every empty category now has a single centered contextual Add button; populated categories retain top Add/Edit action. Internet direct editor unchanged.
+- Easy category add uses compact single-screen form: name, relevant type only when category has multiple types, optional owner/room and connection. Duplicate names require confirmation; Ethernet follow-up connection remains optional. Switch and patch-panel categories use direct name, required actual port count (1–96), required arrangement, optional room; panel socket type optional/Not sure. Initial mounting horizontal (editable/rotatable later). Switch uses existing switch-map record model, does not automatically create separate device asset. Patch panel uses existing configured asset model. Advanced category actions retain previous detailed setup. Main Add Device and Rooms/People add flows remain unchanged. No full network setup prerequisite or setup progress mutation.
+- 81 simulated checks passed across all 12 categories: single empty action, no wizard launch, contextual type validation, switch/panel map creation and bounds, duplicate panel guard, backup validation, populated actions, advanced paths and no mutation during planning. Real form submission, browser sizing and persistence still require testing. Switch/patch add actions reached from other views retain existing workflows; this pass targets Devices categories.
+- Test on private backup: Easy → Devices → empty category → centered Add button, save and verify record appears; add switch/panel with actual port count/layout; verify maps and unchanged wizard progress. Rollback source: dbd00fc330a4982546e6f0cb2a43f1e1a4343754. No household inventory committed.
+
+---
+
 # Build 3C.4.2 — Direct internet provider entry
 
 Source commit: dbd00fc330a4982546e6f0cb2a43f1e1a4343754.
