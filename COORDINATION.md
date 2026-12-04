@@ -1,3 +1,11 @@
+# Build 3C.3.1 — Compact device cards
+
+Source commit: 0663e38889ebaab22dee14f9b0501eafddf767a3.
+- User screenshot showed the Connection button breaking its last letter onto a second line and tall cards in People View. Apply same refinement to Rooms and People shared cards: smaller icon alongside device name/type, separate owner/location row, connection type, compact Connect button and 44px icon-only Edit control with accessible name/title. Equipment cards retain Details action. Bottom action rows align using flex layout; labels do not split mid-word. No changes to connection data or behavior.
+- 10 simulated markup checks passed (short label, existing action, accessible edit, owner/location, connection type, compact heading, equipment details, escaping). Actual browser sizing and touch behavior still require user testing. Rollback source: 93a82b0c6b01edc4e97ab047ab0847788cbca76e.
+
+---
+
 # Build 3C.3 — Context-first simple connections
 
 Source commit: 93a82b0c6b01edc4e97ab047ab0847788cbca76e.
