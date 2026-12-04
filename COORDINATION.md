@@ -1,3 +1,11 @@
+# Build 3C.4.2 — Direct internet provider entry
+
+Source commit: dbd00fc330a4982546e6f0cb2a43f1e1a4343754.
+- User requested filling Internet without running the setup wizard, specifically a centered Add your internet provider button. Empty Internet category now has a single centered add button, replacing Network setup action. When providers exist, top action becomes Edit internet providers. Compact direct form records provider name, optional connection type and optional expandable backup provider/type. Save updates existing network fields, preserving other network settings and setup progress. Provider names can be edited; clearing an existing active provider requires confirmation. At least one provider name required. Local-network-only status can be changed by adding a provider. Advanced full network editor remains available separately.
+- 14 simulated checks passed: single centered action, direct editor, primary/backup, preservation of technical fields and wizard progress, empty guard, backup removal, no mutation during planning. Browser form submission and persistence need user testing. This form records provider information, not connectivity or failover configuration; does not configure actual equipment. Rollback: aabdca2cc7d50a28afd5a3cce900d97d05bd0f6c.
+
+---
+
 # Build 3C.4.1 — Consistent category navigation and device setup
 
 Source commit: aabdca2cc7d50a28afd5a3cce900d97d05bd0f6c.
