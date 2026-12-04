@@ -1,3 +1,12 @@
+# Build 3C.3.4 — Room tile redesign
+
+Source commit: 1da67de480c54f377340a6c06cff6f033a1f1884.
+- User described room cards as clunky and approved the centered room-specific icon preview. My rooms now uses centered tiles with larger recognizable icons, consistent spacing, name and device count. Three columns above 550px, two below. Existing room keys, records and actions retained. Portable group display label shortened to Portable devices; stored designation unchanged. Unknown location stays separate. People tiles unchanged.
+- Room icon inferred from name only for presentation (bedroom, living room, utility, kitchen, dining, office, bathroom, garage, outdoors, basement/floor, fallback door). Custom names may use generic icon; no inferred location data.
+- 24 simulated checks passed: icon selection, grouping, encoded names, accessible counts, empty rooms, fallback, unchanged People layout and room detail, no data mutation. Browser layout and touch testing still required. Rollback: 7abb1ffe03ae9a008a0e09f8c329095c553b0348. No actual household inventory committed.
+
+---
+
 # Build 3C.3.3 — Streaming device choices
 
 Source commit: 7abb1ffe03ae9a008a0e09f8c329095c553b0348.
