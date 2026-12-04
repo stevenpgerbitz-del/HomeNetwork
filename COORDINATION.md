@@ -1,3 +1,12 @@
+# Build 3C.3.3 — Streaming device choices
+
+Source commit: 7abb1ffe03ae9a008a0e09f8c329095c553b0348.
+- User requested Roku, Fire TV Stick and Chromecast device choices. Added those plus Apple TV and Google TV Streamer; generic Streaming device retained and labeled Other streaming device in dedicated six-choice room/people picker. All types grouped under Entertainment with TV icons. Common six-device screen remains unchanged except Streaming devices shortcut; More device types retains remaining equipment. Back restores streaming category for selected type. All type selectors accept new values; existing generic device records unchanged. No automatic manufacturer, connection or location assumptions.
+- 26 simulated checks passed: type coverage, category/icon grouping, six-choice screens, selected type preservation, edit fields and legacy record retention. Actual browser navigation and saving still need testing. Test My people or My rooms → Add device → Streaming devices → choose type → name and optional owner/location → connection → Save. Existing records can be edited manually to select specific streaming type. Rollback source: 1d79142953c5ec7627b344a063a51f0d581a6a18.
+- No private household inventory committed. Keep global Easy/Advanced mode and map filtering as next-stage work.
+
+---
+
 # Build 3C.3.2 — Portable devices
 
 Source commit: 1d79142953c5ec7627b344a063a51f0d581a6a18.
