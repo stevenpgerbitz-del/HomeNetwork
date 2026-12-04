@@ -1,3 +1,14 @@
+# Build 3C.4 — Easy/Advanced home dashboard
+
+Source commit: 354e2b13ed68d08d4a0e8bdee3a78b206a0703f0.
+- User approved the proposed simpler homepage. Easy is the default; separate local presentation preference KEY+'-experience' remembers selected mode, independent of audit JSON. Switch modes from Home or Settings; return to Home after switch. No changes to stored network inventory or backup schema.
+- Easy homepage shows network name, recorded device count, concise start/resume setup card (hidden after setup completed), six shared grid tiles for Rooms, People, Devices, Network map, My network, Add device. My network opens recorded network summaries and setup. Technical dashboard with port counts and network configuration remains in Advanced mode. Settings always offers backup/import/print; technical inventory tools and direct network editor displayed in Advanced. Easy Maps retains physical switch/panel maps and wiring view, hides top-level advanced cable mapper and cable-label inventory shortcuts; existing context-specific Advanced settings and topology tools remain reachable. This is progressive disclosure, not a security boundary or full global field-level gating. Setup wizard itself remains unchanged. Print keeps prior technical overview and map regardless of selected mode.
+- 25 simulated checks passed: default mode, six actions, counts and setup state, mode persistence, advanced dashboard, settings and maps visibility, network view, retained backup/print paths, unchanged inventory. Real browser layout, refresh persistence, navigation and printing still need user tests.
+- Test Home → Advanced mode → Switch to Easy mode, refresh, verify same devices and rooms, use My network, Settings backup, Maps and port connections. Export a private backup before actual edits. Rollback source: 546c39b37076d2ac62f6b2880a93c1143874ceb4.
+- Remaining release work: refine mode-specific detail screens and setup, owner-filtered maps, device identity, backup/restore and print testing, accessibility and responsive validation. Keep simplicity and consistency. No private inventory committed.
+
+---
+
 # Build 3C.3.6 — Category grid and consistent device widths
 
 Source commit: 546c39b37076d2ac62f6b2880a93c1143874ceb4.
