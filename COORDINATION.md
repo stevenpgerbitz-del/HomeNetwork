@@ -1,3 +1,14 @@
+# Build 3C.4.1 — Consistent category navigation and device setup
+
+Source commit: aabdca2cc7d50a28afd5a3cce900d97d05bd0f6c.
+- User requested consistent page layouts and flow, particularly Easy mode, after screenshots showed three Network setup buttons, redundant Rooms/People navigation and search on individual categories, and duplicate switch add actions. Reviewed main page renderers, inventory categories, specialized equipment maps, settings, device setup and network overview.
+- Category pages now share headings, one primary contextual action, All categories navigation, illustrated empty states and compact cards in Easy mode; main inventory retains search and Rooms/People shortcuts. Internet uses friendly title in Easy, shows active primary/backup records only, one Network setup action. Switches retains physical maps with one Add switch action; separate switch asset creation remains available in Advanced. Patch panel setup remains dedicated, cable inventory shortcut in Advanced. Category labels in Easy use plain language, technical names preserved in Advanced. General inventory cards include owner and location; technical record lists retained in Advanced.
+- Generic Add device now uses compact illustrated picker (common/more/streaming), matching Rooms/People style. Category-specific add skips type step when exactly one allowed type, otherwise shows only relevant types. Back, optional room/owner, explicit connection, save and finish later, duplicate name confirmation. Generic Home add no longer inherits previous category. Existing specialized switch and patch panel creation retained. My network Easy summary shows recorded provider/router/Wi-Fi rather than addressing details; Advanced retains full technical summary.
+- 46 simulated checks passed across all 12 category views, counts, provider conditions, empty states, card metadata, search, equipment maps, mode-specific tools, wizard choices and unchanged inventory. Actual browser interaction/layout, save/Back, refresh, setup and print regression remain untested. This is a category/entry flow consistency pass, not a claim every dialog and technical view has received full visual QA. Core Maps, setup wizard, advanced editors and other specialized views still need release testing. No private household inventory committed.
+- Test Easy Home → My devices → Internet, Modems, Routers, Switches, Patch panels, Entertainment and a populated category; add a test device using contextual action, check Back and save-later; switch Advanced and verify technical actions available. Export private backup before editing actual inventory. Rollback source: 354e2b13ed68d08d4a0e8bdee3a78b206a0703f0.
+
+---
+
 # Build 3C.4 — Easy/Advanced home dashboard
 
 Source commit: 354e2b13ed68d08d4a0e8bdee3a78b206a0703f0.
