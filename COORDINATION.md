@@ -1,3 +1,14 @@
+# Build 3C.3.2 — Portable devices
+
+Source commit: 1d79142953c5ec7627b344a063a51f0d581a6a18.
+- User pointed out laptops and wireless devices often have no fixed location; approved distinction between a known room, intentionally portable, and location not recorded. Device add/edit room selectors offer Portable / no fixed location. No automatic portability inferred from device type or connection; existing records unchanged. Store the explicit human-readable portable value in existing location field (no schema migration), not as a newly created room. My rooms groups portable devices separately from unknown locations; portable group is informational, not a physical room. People View continues to show devices regardless of location.
+- Physical cable location selectors exclude portable as a normal room choice; new mappings do not copy portable device designation into physical cable location. Existing legacy values are preserved. Fixed infrastructure edit selectors omit portable unless already recorded; generic add device paths allow it. Fixed room assignments remain optional.
+- Also corrected shared room card rendering to always show owner in Room View (avoid array index being interpreted as People View flag).
+- 17 simulated checks passed: groups, owner preservation, picker and edit behavior, portable card, physical location separation, cable mapping, backup, no rendering mutations. Browser test still required. Test My people → device edit → choose Portable / no fixed location → save; verify People and Rooms views, unknown distinction and room reassignment. Rollback: 0663e38889ebaab22dee14f9b0501eafddf767a3.
+- No private data committed. Global Easy/Advanced mode and filtered maps remain subsequent work.
+
+---
+
 # Build 3C.3.1 — Compact device cards
 
 Source commit: 0663e38889ebaab22dee14f9b0501eafddf767a3.
