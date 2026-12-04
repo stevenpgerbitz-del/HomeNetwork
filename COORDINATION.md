@@ -1,3 +1,13 @@
+# Build 3C.3.6 — Category grid and consistent device widths
+
+Source commit: 546c39b37076d2ac62f6b2880a93c1143874ceb4.
+- User approved the fine tweaks discussed from screenshots: replace long Devices category list with same shared centered icon tiles as Rooms and People; keep individual device cards at a consistent width even when there is only one device.
+- Devices category overview reuses inventoryGroupTile and room-home-grid. All existing categories, counts (including switch port maps), search, category actions and equipment detail views preserved. Rooms/People detail device grids now have four columns on desktop, three at <=980px, two at <=740px and one at <=370px for narrow-screen usability. A lone card no longer expands to fill the desktop row. No change to stored records or connection behavior.
+- 14 simulated checks passed: category coverage/counts/actions, shared grid, search, category drilldown, WAN and switch detail views, single shared device, room device and no inventory mutation. CSS fixed grid verified in source; real browser sizing and touch behavior still require testing. Rollback source: 8619b241bf4d4a00f7509389827c16686b298971.
+- No private inventory committed. Next milestone after testing: Easy/Advanced mode. Keep Version 1.0 scope bounded.
+
+---
+
 # Build 3C.3.5 — Consistent People and Rooms tiles
 
 Source commit: 8619b241bf4d4a00f7509389827c16686b298971.
