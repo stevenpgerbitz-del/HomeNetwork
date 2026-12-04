@@ -1,3 +1,12 @@
+# Build 3C.3.5 — Consistent People and Rooms tiles
+
+Source commit: 8619b241bf4d4a00f7509389827c16686b298971.
+- User compared the new Rooms grid with older horizontal People cards and approved matching the layouts. Both now use a shared tile-rendering function and existing responsive grid CSS (three desktop columns, two mobile). Centered icons, name and count; person, home/shared household and unknown owner icons remain distinct. Existing room-specific icons, navigation, counts and record keys retained. No inventory changes.
+- 14 simulated checks passed: shared layout, counts including empty groups, encoded names, distinct icons, safe escaping, unchanged detail actions and inventory. Actual browser/mobile visual test still required. Rollback source: 1da67de480c54f377340a6c06cff6f033a1f1884.
+- Continue using shared components for equivalent screens. No private household inventory committed.
+
+---
+
 # Build 3C.3.4 — Room tile redesign
 
 Source commit: 1da67de480c54f377340a6c06cff6f033a1f1884.
